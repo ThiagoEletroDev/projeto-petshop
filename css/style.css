@@ -1,0 +1,34 @@
+/* =========================================================
+   ESTILOS PERSONALIZADOS - PETSHOP AMIGO FIEL (FASE 2)
+   Autor: Thiago Rasquin Maia
+   ========================================================= */
+
+/* Suaviza a rolagem ao clicar nos links do menu de navegação */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Padroniza a altura das imagens no carrossel sem distorcer */
+.carousel-item img {
+    height: 380px;
+    object-fit: cover;
+    filter: brightness(0.75); /* Escurece levemente para dar leitura ao texto */
+}
+
+/* Padroniza a altura das fotos dos produtos nos cards */
+.card-img-top {
+    height: 200px;
+    object-fit: contain;
+    padding: 15px;
+    background-color: #ffffff;
+}
+
+/* Efeito sutil de destaque ao passar o mouse sobre os produtos */
+.card-produto {
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.card-produto:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+}

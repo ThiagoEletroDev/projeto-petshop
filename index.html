@@ -3,104 +3,373 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PetShop Amigo Fiel</title>
-</head>
-<body>
+    <title>PetShop Amigo Fiel - Produtos e Serviços</title>
 
-    <!-- CABEÇALHO -->
+    <!-- Importação do CSS do Bootstrap 5 (via CDN) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Importação do nosso arquivo CSS personalizado -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-light">
+
+    <!-- =========================================================
+         CABEÇALHO E NAVEGAÇÃO (Bootstrap Navbar)
+         ========================================================= -->
     <header>
-        <h1>🐾 PetShop Amigo Fiel</h1>
-        <p>O melhor cuidado para o seu pet!</p>
-        <nav>
-            <a href="#produtos">Produtos</a> | 
-            <a href="#servicos">Serviços</a> | 
-            <a href="#contato">Contato</a>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="#">🐾 PetShop Amigo Fiel</a>
+                
+                <!-- Botão responsivo para telas menores -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Alternar navegação">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="menuPrincipal">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#destaques">Início</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#produtos">Produtos</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#servicos">Serviços</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#agendamento">Cadastro e Agendamento</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#contato">Contato</a>
+                        </li>
+                    </ul>
+                    <!-- Espaço atualizado dinamicamente via JavaScript (função temporal setInterval) -->
+                    <span id="relogio-loja" class="navbar-text text-white small fw-semibold"></span>
+                </div>
+            </div>
         </nav>
     </header>
 
-    <hr>
+    <!-- =========================================================
+         CARROSSEL DE DESTAQUES (Bootstrap Carousel)
+         ========================================================= -->
+    <section id="destaques" aria-label="Destaques e promoções do PetShop">
+        <div id="carrosselPetshop" class="carousel slide" data-bs-ride="carousel">
+            <!-- Indicadores inferiores -->
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carrosselPetshop" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#carrosselPetshop" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#carrosselPetshop" data-bs-slide-to="2" aria-label="Slide 3"></button>
+            </div>
 
-    <!-- CORPO DA PÁGINA -->
-    <main>
-        <section id="produtos">
-            <h2>Nossos Produtos</h2>
-
-            <!-- Categoria 1 -->
-            <div>
-                <h3>Rações</h3>
-                <div>
-                    <img src="img/racao1.jfif" alt="Ração Premium" width="150">
-                    <p><strong>Ração Cães Adultos 10kg</strong></p>
-                    <p>Ração nutritiva e saborosa.</p>
-                    <p><strong>R$ 120,00</strong></p>
+            <!-- Slides do Carrossel (reutilizando suas imagens com audiodescrição alt) -->
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="img/racao1.jfif" class="d-block w-100" alt="Pacote de ração premium nutritiva para cães adultos em destaque promocional">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h2 class="fw-bold">Nutrição de Qualidade para o seu Melhor Amigo</h2>
+                        <p>Confira nossa linha completa de rações não perecíveis selecionadas.</p>
+                    </div>
                 </div>
-                <div>
-                    <img src="img/racao2.jfif" alt="Ração Gatos" width="150">
-                    <p><strong>Ração Gatos Filhotes 1kg</strong></p>
-                    <p>Ideal para o crescimento.</p>
-                    <p><strong>R$ 45,00</strong></p>
+                <div class="carousel-item">
+                    <img src="img/coleira.jfif" class="d-block w-100" alt="Coleira ajustável confortável e segura para passeios com pets">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h2 class="fw-bold">Acessórios com Conforto e Estilo</h2>
+                        <p>Coleiras, comedouros, brinquedos e muito mais para o bem-estar do seu pet.</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="img/arranhador.jfif" class="d-block w-100" alt="Arranhador para gatos de pelúcia e sisal para lazer e higiene">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h2 class="fw-bold">Banho, Tosa e Tele-busca Agendada</h2>
+                        <p>Agende online o horário ideal com toda a comodidade para você e seu pet.</p>
+                    </div>
                 </div>
             </div>
 
-            <!-- Categoria 2 -->
-            <div>
-                <h3>Brinquedos</h3>
-                <div>
-                    <img src="img/bolinha.jfif" alt="Bolinha" width="150">
-                    <p><strong>Bolinha Mordedora</strong></p>
-                    <p>Brinquedo resistente.</p>
-                    <p><strong>R$ 15,00</strong></p>
+            <!-- Controles Anterior / Próximo -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#carrosselPetshop" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Anterior</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carrosselPetshop" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Próximo</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         CORPO PRINCIPAL DA PÁGINA
+         ========================================================= -->
+    <main class="container my-5">
+
+        <!-- SEÇÃO DE PRODUTOS (Ajustada para as 3 categorias exigidas no enunciado) -->
+        <section id="produtos" class="mb-5">
+            <h2 class="text-center text-primary fw-bold mb-4">Nossos Produtos</h2>
+
+            <!-- Categoria 1: Rações não perecíveis -->
+            <h3 class="h4 border-bottom pb-2 mb-3 text-secondary">1. Rações Não Perecíveis</h3>
+            <div class="row g-4 mb-5">
+                <div class="col-md-6">
+                    <div class="card h-100 shadow-sm card-produto">
+                        <img src="img/racao1.jfif" class="card-img-top" alt="Embalagem de Ração para Cães Adultos de 10 quilos sabor carne">
+                        <div class="card-body">
+                            <h4 class="card-title h5">Ração Cães Adultos 10kg</h4>
+                            <p class="card-text">Ração seca não perecível, altamente nutritiva, rica em proteínas e vitaminas para cães adultos.</p>
+                            <p class="fw-bold text-success fs-5 mb-0">R$ 120,00</p>
+                        </div>
+                    </div>
                 </div>
-                <div>
-                    <img src="img/arranhador.jfif" alt="Arranhador" width="150">
-                    <p><strong>Arranhador para Gatos</strong></p>
-                    <p>Protege seus móveis.</p>
-                    <p><strong>R$ 80,00</strong></p>
+                <div class="col-md-6">
+                    <div class="card h-100 shadow-sm card-produto">
+                        <img src="img/racao2.jfif" class="card-img-top" alt="Embalagem de Ração para Gatos Filhotes de 1 quilo com grãos pequenos">
+                        <div class="card-body">
+                            <h4 class="card-title h5">Ração Gatos Filhotes 1kg</h4>
+                            <p class="card-text">Alimento seco balanceado, ideal para o crescimento saudável e fortalecimento imunológico de filhotes.</p>
+                            <p class="fw-bold text-success fs-5 mb-0">R$ 45,00</p>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <!-- Categoria 3 -->
-            <div>
-                <h3>Acessórios</h3>
-                <div>
-                    <img src="img/coleira.jfif" alt="Coleira" width="150">
-                    <p><strong>Coleira Ajustável</strong></p>
-                    <p>Conforto e segurança.</p>
-                    <p><strong>R$ 35,00</strong></p>
+            <!-- Categoria 2: Acessórios (roupas, brinquedos, camas, etc.) -->
+            <h3 class="h4 border-bottom pb-2 mb-3 text-secondary">2. Acessórios</h3>
+            <div class="row g-4 mb-5">
+                <div class="col-md-6">
+                    <div class="card h-100 shadow-sm card-produto">
+                        <img src="img/coleira.jfif" class="card-img-top" alt="Coleira ajustável acolchoada com fecho de engate rápido">
+                        <div class="card-body">
+                            <h4 class="card-title h5">Coleira Ajustável</h4>
+                            <p class="card-text">Material reforçado e acolchoado que garante conforto e segurança durante os passeios diários.</p>
+                            <p class="fw-bold text-success fs-5 mb-0">R$ 35,00</p>
+                        </div>
+                    </div>
                 </div>
-                <div>
-                    <img src="img/comedouro.jfif" alt="Comedouro" width="150">
-                    <p><strong>Comedouro Duplo Inox</strong></p>
-                    <p>Fácil de limpar.</p>
-                    <p><strong>R$ 25,00</strong></p>
+                <div class="col-md-6">
+                    <div class="card h-100 shadow-sm card-produto">
+                        <img src="img/bolinha.jfif" class="card-img-top" alt="Bolinha mordedora texturizada de borracha atóxica para cães">
+                        <div class="card-body">
+                            <h4 class="card-title h5">Bolinha Mordedora</h4>
+                            <p class="card-text">Brinquedo interativo resistente em borracha atóxica para entretenimento e alívio do estresse.</p>
+                            <p class="fw-bold text-success fs-5 mb-0">R$ 15,00</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Categoria 3: Produtos de higiene e limpeza -->
+            <h3 class="h4 border-bottom pb-2 mb-3 text-secondary">3. Produtos de Higiene e Limpeza</h3>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card h-100 shadow-sm card-produto">
+                        <img src="img/comedouro.jfif" class="card-img-top" alt="Comedouro duplo em aço inoxidável higiênico e lavável">
+                        <div class="card-body">
+                            <h4 class="card-title h5">Comedouro Higiênico Duplo Inox</h4>
+                            <p class="card-text">Aço inoxidável antibacteriano, fácil de higienizar e evita o acúmulo de resíduos e odores.</p>
+                            <p class="fw-bold text-success fs-5 mb-0">R$ 25,00</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card h-100 shadow-sm card-produto">
+                        <img src="img/arranhador.jfif" class="card-img-top" alt="Arranhador higiênico em sisal natural para desgaste saudável das unhas de gatos">
+                        <div class="card-body">
+                            <h4 class="card-title h5">Arranhador Higiênico para Unhas</h4>
+                            <p class="card-text">Auxilia na higiene e manutenção natural das unhas dos felinos, mantendo seus móveis protegidos.</p>
+                            <p class="fw-bold text-success fs-5 mb-0">R$ 80,00</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <hr>
-
-        <section id="servicos">
-            <h2>Nossos Serviços</h2>
-            <ul>
-                <li>
-                    <strong>Banho e Tosa:</strong> Higienização completa e estética animal. 
-                    <br>Valor: R$ 60,00 | **Tele-busca:** Sim
-                </li>
-                <li>
-                    <strong>Consulta Veterinária:</strong> Avaliação clínica geral. 
-                    <br>Valor: R$ 150,00 | **Tele-busca:** Não
-                </li>
-            </ul>
+        <!-- SEÇÃO DE SERVIÇOS (Ajustada para Banho e Tosa conforme enunciado) -->
+        <section id="servicos" class="mb-5">
+            <h2 class="text-center text-primary fw-bold mb-4">Nossos Serviços</h2>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card border-primary h-100 shadow-sm">
+                        <div class="card-body">
+                            <h3 class="card-title h5 text-primary">🛁 Banho Completo</h3>
+                            <p class="card-text">Higienização completa com shampoos neutros dermatológicos, limpeza de ouvidos, corte de unhas e secagem.</p>
+                            <p class="mb-1"><strong>Valor:</strong> R$ 45,00</p>
+                            <p class="mb-0"><strong>Tele-busca:</strong> Disponível mediante agendamento</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card border-primary h-100 shadow-sm">
+                        <div class="card-body">
+                            <h3 class="card-title h5 text-primary">✂️ Tosa Higiênica e Estética</h3>
+                            <p class="card-text">Tosa na máquina ou tesoura realizada por profissionais especializados, respeitando o padrão da raça.</p>
+                            <p class="mb-1"><strong>Valor:</strong> R$ 55,00</p>
+                            <p class="mb-0"><strong>Tele-busca:</strong> Disponível mediante agendamento</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </section>
+
+        <!-- =========================================================
+             FORMULÁRIO DE CADASTRO DO CLIENTE, PET E AGENDAMENTO
+             ========================================================= -->
+        <section id="agendamento" class="bg-white p-4 p-md-5 rounded shadow-sm border">
+            <h2 class="text-center text-primary fw-bold mb-2">Cadastro e Agendamento Online</h2>
+            <p class="text-center text-muted mb-4">Preencha seus dados, as informações do seu pet e escolha o melhor horário.</p>
+
+            <!-- Alerta dinâmico exibido pelo JavaScript após o envio -->
+            <div id="mensagem-confirmacao" class="alert alert-success d-none" role="alert"></div>
+
+            <form id="form-agendamento">
+                <!-- BLOCO 1: DADOS DO CLIENTE -->
+                <fieldset class="border p-3 rounded mb-4">
+                    <legend class="float-none w-auto px-2 fs-5 fw-bold text-primary">Dados do Cliente</legend>
+                    
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="nomeCliente" class="form-label">Nome Completo *</label>
+                            <input type="text" class="form-control" id="nomeCliente" name="nomeCliente" placeholder="Digite seu nome completo" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="cpfCliente" class="form-label">CPF *</label>
+                            <input type="text" class="form-control" id="cpfCliente" name="cpfCliente" placeholder="000.000.000-00" pattern="\d{3}\.\d{3}\.\d{3}-\d{2}|\d{11}" title="Digite um CPF válido (11 números ou formato 000.000.000-00)" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="sexoCliente" class="form-label">Sexo *</label>
+                            <select class="form-select" id="sexoCliente" name="sexoCliente" required>
+                                <option value="" selected disabled>Selecione...</option>
+                                <option value="Feminino">Feminino</option>
+                                <option value="Masculino">Masculino</option>
+                                <option value="Outro">Outro / Prefiro não informar</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="enderecoCliente" class="form-label">Endereço Completo (para Tele-busca) *</label>
+                            <input type="text" class="form-control" id="enderecoCliente" name="enderecoCliente" placeholder="Rua, número, bairro e complemento" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="telefoneCliente" class="form-label">Telefone / WhatsApp *</label>
+                            <input type="tel" class="form-control" id="telefoneCliente" name="telefoneCliente" placeholder="(51) 99999-9999" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="emailCliente" class="form-label">E-mail *</label>
+                            <input type="email" class="form-control" id="emailCliente" name="emailCliente" placeholder="seuemail@exemplo.com" required>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- BLOCO 2: DADOS DO PET -->
+                <fieldset class="border p-3 rounded mb-4">
+                    <legend class="float-none w-auto px-2 fs-5 fw-bold text-primary">Dados do Pet</legend>
+                    
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label for="nomePet" class="form-label">Nome do Pet *</label>
+                            <input type="text" class="form-control" id="nomePet" name="nomePet" placeholder="Ex: Rex, Luna,Thor" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="racaPet" class="form-label">Raça *</label>
+                            <input type="text" class="form-control" id="racaPet" name="racaPet" placeholder="Ex: Poodle, SRD, Siamês" required>
+                        </div>
+                        <div class="col-md-2">
+                            <label for="idadePet" class="form-label">Idade (anos) *</label>
+                            <input type="number" class="form-control" id="idadePet" name="idadePet" min="0" max="30" placeholder="Ex: 3" required>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label d-block">Espécie *</label>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="especiePet" id="especieCao" value="Cachorro" checked required>
+                                <label class="form-check-label" for="especieCao">Cão</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="especiePet" id="especieGato" value="Gato">
+                                <label class="form-check-label" for="especieGato">Gato</label>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- BLOCO 3: ESCOLHA DO SERVIÇO E AGENDAMENTO -->
+                <fieldset class="border p-3 rounded mb-4">
+                    <legend class="float-none w-auto px-2 fs-5 fw-bold text-primary">Agendamento do Serviço</legend>
+                    
+                    <div class="row g-3">
+                        <!-- Escolha do Serviço -->
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold d-block">Escolha o Serviço *</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="servico" id="servicoBanho" value="Banho (R$ 45,00)" checked required>
+                                <label class="form-check-label" for="servicoBanho">Banho (R$ 45,00)</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="servico" id="servicoTosa" value="Tosa (R$ 55,00)">
+                                <label class="form-check-label" for="servicoTosa">Tosa (R$ 55,00)</label>
+                            </div>
+                        </div>
+
+                        <!-- Método de Agendamento (Tele-busca ou Local) -->
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold d-block">Método de Atendimento *</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="metodoEntrega" id="metodoTelebusca" value="Tele-busca" checked required>
+                                <label class="form-check-label" for="metodoTelebusca">Tele-busca (buscamos em casa)</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="metodoEntrega" id="metodoLocal" value="Entrega no Local">
+                                <label class="form-check-label" for="metodoLocal">Entrega do pet no local</label>
+                            </div>
+                        </div>
+
+                        <!-- Calendário e Horário -->
+                        <div class="col-md-2">
+                            <label for="dataAgendamento" class="form-label fw-semibold">Data *</label>
+                            <input type="date" class="form-control" id="dataAgendamento" name="dataAgendamento" required>
+                        </div>
+                        <div class="col-md-2">
+                            <label for="horaAgendamento" class="form-label fw-semibold">Horário *</label>
+                            <input type="time" class="form-control" id="horaAgendamento" name="horaAgendamento" min="08:00" max="18:30" required>
+                        </div>
+
+                        <!-- Checkbox de observações / termos -->
+                        <div class="col-12 mt-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="aceiteTermos" required>
+                                <label class="form-check-label" for="aceiteTermos">
+                                    Confirmo que as informações acima estão corretas e autorizo o contato para confirmação do horário. *
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Botões de Ação -->
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                    <button type="reset" class="btn btn-outline-secondary">Limpar Campos</button>
+                    <button type="submit" class="btn btn-primary px-4 fw-bold">Confirmar Agendamento</button>
+                </div>
+            </form>
+        </section>
+
     </main>
 
-    <hr>
-
-    <!-- RODAPÉ -->
-    <footer id="contato">
-        <p>&copy; 2026 PetShop Amigo Fiel. Todos os direitos reservados.</p>
-        <p>Contato: contato@petshop.com | Telefone: (51) 99999-9999</p>
+    <!-- =========================================================
+         RODAPÉ (Footer)
+         ========================================================= -->
+    <footer id="contato" class="bg-dark text-white text-center py-4 mt-5">
+        <div class="container">
+            <p class="mb-1 fw-bold">🐾 PetShop Amigo Fiel</p>
+            <p class="mb-1 small">Contato: contato@petshopamigofiel.com.br | Telefone/WhatsApp: (51) 99999-9999</p>
+            <p class="mb-0 small text-secondary">&copy; 2026 Desenvolvido por Thiago Rasquin Maia — Projeto de Fundamentos de Sistemas Web (PUCRS).</p>
+        </div>
     </footer>
 
+    <!-- Importação do JavaScript do Bootstrap 5 (necessário para o funcionamento do Carrossel e Menu) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Importação do nosso arquivo JavaScript personalizado -->
+    <script src="js/script.js"></script>
 </body>
 </html>
